@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ERD A4 - Hệ thống quản lý quán cafe</title>
+    <style>
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+
+      body {
+        margin: 0;
+        background: #eef2f7;
+        color: #0f172a;
+        font-family: Arial, sans-serif;
+      }
+
+      main {
+        width: 1480px;
+        margin: 0 auto;
+        padding: 18px;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: 24px;
+        text-align: center;
+      }
+
+      .sheet {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 12px;
+      }
+
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .entity {
+        fill: #ffffff;
+        stroke: #334155;
+        stroke-width: 1.4;
+      }
+
+      .entity-head {
+        fill: #e0f2fe;
+        stroke: #334155;
+        stroke-width: 1.4;
+      }
+
+      .entity-head.core {
+        fill: #dcfce7;
+      }
+
+      .entity-head.stock {
+        fill: #fef3c7;
+      }
+
+      .entity-title {
+        fill: #0f172a;
+        font-size: 13px;
+        font-weight: 800;
+        text-anchor: middle;
+      }
+
+      .field {
+        fill: #334155;
+        font-size: 11px;
+      }
+
+      .relation {
+        fill: none;
+        stroke: #475569;
+        stroke-width: 1.5;
+        marker-end: url(#arrow);
+      }
+
+      .relation.stock-line {
+        stroke: #b45309;
+      }
+
+      .relation.menu-line {
+        stroke: #0369a1;
+      }
+
+      .rel-label {
+        fill: #0f172a;
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      .group-label {
+        fill: #64748b;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .note {
+        fill: #475569;
+        font-size: 11px;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+
+        main {
+          width: auto;
+          padding: 0;
+        }
+
+        .sheet {
+          border: 0;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Biểu đồ ERD tổng quan - Hệ thống quản lý quán cafe</h1>
+      <div class="sheet">
+        <svg viewBox="0 0 1460 820" role="img" aria-label="ERD hệ thống quản lý quán cafe">
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#475569"></path>
+            </marker>
+          </defs>
+
+          <text class="group-label" x="42" y="30">Tài khoản / bàn</text>
+          <text class="group-label" x="342" y="30">Order / thanh toán</text>
+          <text class="group-label" x="686" y="30">Menu / tùy chọn</text>
+          <text class="group-label" x="1098" y="30">Kho / công thức</text>
+
+          <!-- users -->
+          <rect class="entity" x="34" y="50" width="185" height="148" rx="5"></rect>
+          <rect class="entity-head core" x="34" y="50" width="185" height="30" rx="5"></rect>
+          <text class="entity-title" x="126" y="70">users</text>
+          <text class="field" x="48" y="98">PK id</text>
+          <text class="field" x="48" y="116">username UK</text>
+          <text class="field" x="48" y="134">full_name</text>
+          <text class="field" x="48" y="152">role</text>
+          <text class="field" x="48" y="170">is_active</text>
+          <text class="field" x="48" y="188">is_system_owner</text>
+
+          <!-- tables -->
+          <rect class="entity" x="34" y="282" width="185" height="130" rx="5"></rect>
+          <rect class="entity-head core" x="34" y="282" width="185" height="30" rx="5"></rect>
+          <text class="entity-title" x="126" y="302">tables</text>
+          <text class="field" x="48" y="330">PK id</text>
+          <text class="field" x="48" y="348">name UK</text>
+          <text class="field" x="48" y="366">seats</text>
+          <text class="field" x="48" y="384">room</text>
+          <text class="field" x="48" y="402">status</text>
+
+          <!-- orders -->
+          <rect class="entity" x="326" y="150" width="200" height="154" rx="5"></rect>
+          <rect class="entity-head core" x="326" y="150" width="200" height="30" rx="5"></rect>
+          <text class="entity-title" x="426" y="170">orders</text>
+          <text class="field" x="340" y="198">PK id</text>
+          <text class="field" x="340" y="216">FK table_id</text>
+          <text class="field" x="340" y="234">FK user_id</text>
+          <text class="field" x="340" y="252">status</text>
+          <text class="field" x="340" y="270">total_price</text>
+          <text class="field" x="340" y="288">created_at</text>
+
+          <!-- order_items -->
+          <rect class="entity" x="610" y="150" width="210" height="166" rx="5"></rect>
+          <rect class="entity-head core" x="610" y="150" width="210" height="30" rx="5"></rect>
+          <text class="entity-title" x="715" y="170">order_items</text>
+          <text class="field" x="624" y="198">PK id</text>
+          <text class="field" x="624" y="216">FK order_id</text>
+          <text class="field" x="624" y="234">FK product_id</text>
+          <text class="field" x="624" y="252">quantity</text>
+          <text class="field" x="624" y="270">size_label</text>
+          <text class="field" x="624" y="288">selected_options</text>
+          <text class="field" x="624" y="306">line_total</text>
+
+          <!-- payments -->
+          <rect class="entity" x="326" y="412" width="200" height="136" rx="5"></rect>
+          <rect class="entity-head core" x="326" y="412" width="200" height="30" rx="5"></rect>
+          <text class="entity-title" x="426" y="432">payments</text>
+          <text class="field" x="340" y="460">PK id</text>
+          <text class="field" x="340" y="478">FK order_id</text>
+          <text class="field" x="340" y="496">FK cashier_id</text>
+          <text class="field" x="340" y="514">amount</text>
+          <text class="field" x="340" y="532">method / paid_at</text>
+
+          <!-- categories -->
+          <rect class="entity" x="922" y="50" width="185" height="94" rx="5"></rect>
+          <rect class="entity-head menu-line" x="922" y="50" width="185" height="30" rx="5"></rect>
+          <rect class="entity-head" x="922" y="50" width="185" height="30" rx="5"></rect>
+          <text class="entity-title" x="1014" y="70">categories</text>
+          <text class="field" x="936" y="98">PK id</text>
+          <text class="field" x="936" y="116">name UK</text>
+
+          <!-- products -->
+          <rect class="entity" x="922" y="190" width="205" height="166" rx="5"></rect>
+          <rect class="entity-head" x="922" y="190" width="205" height="30" rx="5"></rect>
+          <text class="entity-title" x="1024" y="210">products</text>
+          <text class="field" x="936" y="238">PK id</text>
+          <text class="field" x="936" y="256">FK category_id</text>
+          <text class="field" x="936" y="274">name UK</text>
+          <text class="field" x="936" y="292">price</text>
+          <text class="field" x="936" y="310">image_url</text>
+          <text class="field" x="936" y="328">is_active</text>
+          <text class="field" x="936" y="346">description</text>
+
+          <!-- product_sizes -->
+          <rect class="entity" x="698" y="430" width="185" height="112" rx="5"></rect>
+          <rect class="entity-head" x="698" y="430" width="185" height="30" rx="5"></rect>
+          <text class="entity-title" x="790" y="450">product_sizes</text>
+          <text class="field" x="712" y="478">PK id</text>
+          <text class="field" x="712" y="496">FK product_id</text>
+          <text class="field" x="712" y="514">label</text>
+          <text class="field" x="712" y="532">price_add</text>
+
+          <!-- option groups -->
+          <rect class="entity" x="922" y="430" width="205" height="112" rx="5"></rect>
+          <rect class="entity-head" x="922" y="430" width="205" height="30" rx="5"></rect>
+          <text class="entity-title" x="1024" y="450">product_option_groups</text>
+          <text class="field" x="936" y="478">PK id</text>
+          <text class="field" x="936" y="496">FK product_id</text>
+          <text class="field" x="936" y="514">name</text>
+          <text class="field" x="936" y="532">sort_order</text>
+
+          <!-- option choices -->
+          <rect class="entity" x="922" y="630" width="205" height="112" rx="5"></rect>
+          <rect class="entity-head" x="922" y="630" width="205" height="30" rx="5"></rect>
+          <text class="entity-title" x="1024" y="650">product_option_choices</text>
+          <text class="field" x="936" y="678">PK id</text>
+          <text class="field" x="936" y="696">FK group_id</text>
+          <text class="field" x="936" y="714">name</text>
+          <text class="field" x="936" y="732">price_add</text>
+
+          <!-- ingredients -->
+          <rect class="entity" x="1232" y="190" width="190" height="148" rx="5"></rect>
+          <rect class="entity-head stock" x="1232" y="190" width="190" height="30" rx="5"></rect>
+          <text class="entity-title" x="1327" y="210">ingredients</text>
+          <text class="field" x="1246" y="238">PK id</text>
+          <text class="field" x="1246" y="256">name UK</text>
+          <text class="field" x="1246" y="274">unit</text>
+          <text class="field" x="1246" y="292">stock</text>
+          <text class="field" x="1246" y="310">min_stock</text>
+          <text class="field" x="1246" y="328">is_active</text>
+
+          <!-- product_recipes -->
+          <rect class="entity" x="1226" y="430" width="196" height="112" rx="5"></rect>
+          <rect class="entity-head stock" x="1226" y="430" width="196" height="30" rx="5"></rect>
+          <text class="entity-title" x="1324" y="450">product_recipes</text>
+          <text class="field" x="1240" y="478">PK id</text>
+          <text class="field" x="1240" y="496">FK product_id</text>
+          <text class="field" x="1240" y="514">FK ingredient_id</text>
+          <text class="field" x="1240" y="532">quantity</text>
+
+          <!-- stock_transactions -->
+          <rect class="entity" x="1232" y="630" width="190" height="148" rx="5"></rect>
+          <rect class="entity-head stock" x="1232" y="630" width="190" height="30" rx="5"></rect>
+          <text class="entity-title" x="1327" y="650">stock_transactions</text>
+          <text class="field" x="1246" y="678">PK id</text>
+          <text class="field" x="1246" y="696">FK ingredient_id</text>
+          <text class="field" x="1246" y="714">FK user_id</text>
+          <text class="field" x="1246" y="732">type / quantity</text>
+          <text class="field" x="1246" y="750">before_stock</text>
+          <text class="field" x="1246" y="768">after_stock</text>
+
+          <!-- relations -->
+          <path class="relation" d="M219 124 C270 124, 278 206, 326 206"></path>
+          <text class="rel-label" x="258" y="116">1-n</text>
+
+          <path class="relation" d="M219 346 C270 346, 278 242, 326 242"></path>
+          <text class="rel-label" x="258" y="354">1-n</text>
+
+          <path class="relation" d="M526 228 L610 228"></path>
+          <text class="rel-label" x="558" y="218">1-n</text>
+
+          <path class="relation" d="M526 480 C570 480, 570 282, 610 282"></path>
+          <text class="rel-label" x="555" y="472">1-1</text>
+
+          <path class="relation" d="M219 142 C272 142, 272 496, 326 496"></path>
+          <text class="rel-label" x="256" y="154">1-n</text>
+
+          <path class="relation menu-line" d="M820 234 L922 260"></path>
+          <text class="rel-label" x="856" y="238">1-n</text>
+
+          <path class="relation menu-line" d="M1014 144 L1020 190"></path>
+          <text class="rel-label" x="1024" y="172">1-n</text>
+
+          <path class="relation menu-line" d="M1015 356 C970 394, 900 430, 883 470"></path>
+          <text class="rel-label" x="936" y="398">1-n</text>
+
+          <path class="relation menu-line" d="M1024 356 L1024 430"></path>
+          <text class="rel-label" x="1032" y="394">1-n</text>
+
+          <path class="relation menu-line" d="M1024 542 L1024 630"></path>
+          <text class="rel-label" x="1032" y="590">1-n</text>
+
+          <path class="relation stock-line" d="M1127 278 C1168 278, 1186 470, 1226 486"></path>
+          <text class="rel-label" x="1168" y="304">1-n</text>
+
+          <path class="relation stock-line" d="M1327 338 L1324 430"></path>
+          <text class="rel-label" x="1336" y="386">1-n</text>
+
+          <path class="relation stock-line" d="M1327 338 C1374 418, 1374 550, 1327 630"></path>
+          <text class="rel-label" x="1380" y="488">1-n</text>
+
+          <path class="relation stock-line" d="M219 182 C290 720, 1110 720, 1232 714"></path>
+          <text class="rel-label" x="560" y="750">1-n</text>
+
+          <text class="note" x="34" y="810">
+            Gợi ý chụp A4: mở file bằng trình duyệt, nhấn Ctrl+P, chọn Landscape hoặc chụp vùng trong khung trắng này.
+          </text>
+        </svg>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sequence Diagram - Quản lý quán cafe</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f6f8fb;
+        color: #0f172a;
+        font-family: Arial, sans-serif;
+      }
+
+      main {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 28px 20px 52px;
+      }
+
+      h1,
+      h2 {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      h2 {
+        margin-top: 28px;
+        font-size: 22px;
+      }
+
+      p {
+        margin: 8px 0 18px;
+        color: #475569;
+        line-height: 1.55;
+      }
+
+      .diagram-card {
+        overflow-x: auto;
+        border: 1px solid #dbe4ee;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 16px;
+      }
+
+      svg {
+        display: block;
+        min-width: 1120px;
+      }
+
+      .participant {
+        fill: #ecfdf5;
+        stroke: #0f766e;
+        stroke-width: 2;
+      }
+
+      .participant.backend {
+        fill: #eff6ff;
+        stroke: #2563eb;
+      }
+
+      .participant.db {
+        fill: #fffbeb;
+        stroke: #d97706;
+      }
+
+      .lifeline {
+        stroke: #94a3b8;
+        stroke-width: 2;
+        stroke-dasharray: 8 6;
+      }
+
+      .message {
+        stroke: #334155;
+        stroke-width: 2;
+        marker-end: url(#arrow);
+      }
+
+      .return {
+        stroke: #64748b;
+        stroke-width: 2;
+        stroke-dasharray: 7 5;
+        marker-end: url(#arrow-muted);
+      }
+
+      .activation {
+        fill: #dbeafe;
+        stroke: #2563eb;
+        stroke-width: 1.5;
+      }
+
+      .label {
+        fill: #0f172a;
+        font-size: 14px;
+        font-weight: 700;
+        text-anchor: middle;
+      }
+
+      .msg-label {
+        fill: #334155;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .note {
+        fill: #fef3c7;
+        stroke: #d97706;
+        stroke-width: 1.5;
+      }
+
+      .note-text {
+        fill: #78350f;
+        font-size: 12px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>3.2. Xây dựng biểu đồ trình tự</h1>
+      <p>
+        Các biểu đồ trình tự dưới đây mô tả thứ tự tương tác giữa người dùng, giao diện frontend,
+        backend và cơ sở dữ liệu trong các nghiệp vụ chính của hệ thống.
+      </p>
+
+      <h2>3.2.1. Sequence Đăng nhập</h2>
+      <div class="diagram-card">
+        <svg width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-label="Sequence đăng nhập">
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#334155"></path>
+            </marker>
+            <marker id="arrow-muted" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#64748b"></path>
+            </marker>
+          </defs>
+
+          <rect class="participant" x="44" y="38" width="150" height="46" rx="8"></rect>
+          <text class="label" x="119" y="67">Người dùng</text>
+
+          <rect class="participant" x="282" y="38" width="150" height="46" rx="8"></rect>
+          <text class="label" x="357" y="67">LoginPage</text>
+
+          <rect class="participant backend" x="520" y="38" width="150" height="46" rx="8"></rect>
+          <text class="label" x="595" y="67">Auth API</text>
+
+          <rect class="participant backend" x="758" y="38" width="150" height="46" rx="8"></rect>
+          <text class="label" x="833" y="67">AuthService</text>
+
+          <rect class="participant db" x="950" y="38" width="130" height="46" rx="8"></rect>
+          <text class="label" x="1015" y="67">Database</text>
+
+          <line class="lifeline" x1="119" y1="84" x2="119" y2="560"></line>
+          <line class="lifeline" x1="357" y1="84" x2="357" y2="560"></line>
+          <line class="lifeline" x1="595" y1="84" x2="595" y2="560"></line>
+          <line class="lifeline" x1="833" y1="84" x2="833" y2="560"></line>
+          <line class="lifeline" x1="1015" y1="84" x2="1015" y2="560"></line>
+
+          <rect class="activation" x="350" y="132" width="14" height="332"></rect>
+          <rect class="activation" x="588" y="206" width="14" height="210"></rect>
+          <rect class="activation" x="826" y="250" width="14" height="132"></rect>
+          <rect class="activation" x="1008" y="292" width="14" height="48"></rect>
+
+          <line class="message" x1="119" y1="140" x2="350" y2="140"></line>
+          <text class="msg-label" x="152" y="132">1. Nhập tài khoản, mật khẩu</text>
+
+          <line class="message" x1="357" y1="208" x2="588" y2="208"></line>
+          <text class="msg-label" x="382" y="200">2. POST /api/auth/login</text>
+
+          <line class="message" x1="595" y1="252" x2="826" y2="252"></line>
+          <text class="msg-label" x="622" y="244">3. Gọi xử lý đăng nhập</text>
+
+          <line class="message" x1="833" y1="294" x2="1008" y2="294"></line>
+          <text class="msg-label" x="858" y="286">4. Tìm user theo username</text>
+
+          <line class="return" x1="1008" y1="338" x2="840" y2="338"></line>
+          <text class="msg-label" x="866" y="330">5. Trả thông tin user</text>
+
+          <line class="message" x1="833" y1="382" x2="833" y2="382"></line>
+          <text class="msg-label" x="858" y="386">6. Kiểm tra mật khẩu, trạng thái, role</text>
+
+          <line class="return" x1="826" y1="416" x2="602" y2="416"></line>
+          <text class="msg-label" x="632" y="408">7. Trả token và user</text>
+
+          <line class="return" x1="588" y1="464" x2="364" y2="464"></line>
+          <text class="msg-label" x="392" y="456">8. Response đăng nhập thành công</text>
+
+          <line class="message" x1="357" y1="510" x2="357" y2="510"></line>
+          <text class="msg-label" x="382" y="514">9. Lưu token, chuyển vào hệ thống</text>
+        </svg>
+      </div>
+
+      <h2>3.2.2. Sequence Tạo Order</h2>
+      <div class="diagram-card">
+        <svg width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-label="Sequence tạo order">
+          <defs>
+            <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#334155"></path>
+            </marker>
+            <marker id="arrow-muted2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#64748b"></path>
+            </marker>
+          </defs>
+
+          <rect class="participant" x="34" y="38" width="150" height="46" rx="8"></rect>
+          <text class="label" x="109" y="67">Nhân viên</text>
+          <rect class="participant" x="244" y="38" width="150" height="46" rx="8"></rect>
+          <text class="label" x="319" y="67">OrdersPage</text>
+          <rect class="participant backend" x="454" y="38" width="150" height="46" rx="8"></rect>
+          <text class="label" x="529" y="67">Order API</text>
+          <rect class="participant backend" x="664" y="38" width="150" height="46" rx="8"></rect>
+          <text class="label" x="739" y="67">OrderService</text>
+          <rect class="participant db" x="874" y="38" width="150" height="46" rx="8"></rect>
+          <text class="label" x="949" y="67">Database</text>
+
+          <line class="lifeline" x1="109" y1="84" x2="109" y2="660"></line>
+          <line class="lifeline" x1="319" y1="84" x2="319" y2="660"></line>
+          <line class="lifeline" x1="529" y1="84" x2="529" y2="660"></line>
+          <line class="lifeline" x1="739" y1="84" x2="739" y2="660"></line>
+          <line class="lifeline" x1="949" y1="84" x2="949" y2="660"></line>
+
+          <rect class="activation" x="312" y="126" width="14" height="430"></rect>
+          <rect class="activation" x="522" y="278" width="14" height="210"></rect>
+          <rect class="activation" x="732" y="320" width="14" height="140"></rect>
+          <rect class="activation" x="942" y="356" width="14" height="74"></rect>
+
+          <line class="message" style="marker-end:url(#arrow2)" x1="109" y1="132" x2="312" y2="132"></line>
+          <text class="msg-label" x="132" y="124">1. Chọn bàn</text>
+
+          <line class="message" style="marker-end:url(#arrow2)" x1="109" y1="184" x2="312" y2="184"></line>
+          <text class="msg-label" x="132" y="176">2. Chọn món, size, tùy chọn</text>
+
+          <line class="message" style="marker-end:url(#arrow2)" x1="109" y1="236" x2="312" y2="236"></line>
+          <text class="msg-label" x="132" y="228">3. Thêm món vào giỏ order</text>
+
+          <line class="message" style="marker-end:url(#arrow2)" x1="109" y1="280" x2="312" y2="280"></line>
+          <text class="msg-label" x="132" y="272">4. Gửi order</text>
+
+          <line class="message" style="marker-end:url(#arrow2)" x1="319" y1="314" x2="522" y2="314"></line>
+          <text class="msg-label" x="342" y="306">5. POST /api/orders</text>
+
+          <line class="message" style="marker-end:url(#arrow2)" x1="529" y1="348" x2="732" y2="348"></line>
+          <text class="msg-label" x="552" y="340">6. Xử lý tạo order</text>
+
+          <line class="message" style="marker-end:url(#arrow2)" x1="739" y1="382" x2="942" y2="382"></line>
+          <text class="msg-label" x="760" y="374">7. Lấy bàn, món, công thức</text>
+
+          <line class="return" style="marker-end:url(#arrow-muted2)" x1="942" y1="430" x2="746" y2="430"></line>
+          <text class="msg-label" x="770" y="422">8. Trả dữ liệu liên quan</text>
+
+          <line class="message" style="marker-end:url(#arrow2)" x1="739" y1="472" x2="739" y2="472"></line>
+          <text class="msg-label" x="762" y="476">9. Kiểm tra tồn kho</text>
+
+          <line class="message" style="marker-end:url(#arrow2)" x1="739" y1="514" x2="942" y2="514"></line>
+          <text class="msg-label" x="760" y="506">10. Lưu order, order_items</text>
+
+          <line class="message" style="marker-end:url(#arrow2)" x1="739" y1="552" x2="942" y2="552"></line>
+          <text class="msg-label" x="760" y="544">11. Trừ kho, ghi stock_transactions</text>
+
+          <line class="message" style="marker-end:url(#arrow2)" x1="739" y1="590" x2="942" y2="590"></line>
+          <text class="msg-label" x="760" y="582">12. Cập nhật trạng thái bàn</text>
+
+          <line class="return" style="marker-end:url(#arrow-muted2)" x1="732" y1="626" x2="536" y2="626"></line>
+          <text class="msg-label" x="558" y="618">13. Trả order đã tạo</text>
+
+          <line class="return" style="marker-end:url(#arrow-muted2)" x1="522" y1="660" x2="326" y2="660"></line>
+          <text class="msg-label" x="350" y="652">14. Hiển thị thông báo thành công</text>
+        </svg>
+      </div>
+
+      <h2>3.2.3. Sequence Thanh toán</h2>
+      <div class="diagram-card">
+        <svg width="1120" height="680" viewBox="0 0 1120 680" role="img" aria-label="Sequence thanh toán">
+          <defs>
+            <marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#334155"></path>
+            </marker>
+            <marker id="arrow-muted3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#64748b"></path>
+            </marker>
+          </defs>
+
+          <rect class="participant" x="34" y="38" width="150" height="46" rx="8"></rect>
+          <text class="label" x="109" y="67">Thu ngân</text>
+          <rect class="participant" x="244" y="38" width="150" height="46" rx="8"></rect>
+          <text class="label" x="319" y="67">PaymentsPage</text>
+          <rect class="participant backend" x="454" y="38" width="150" height="46" rx="8"></rect>
+          <text class="label" x="529" y="67">Payment API</text>
+          <rect class="participant backend" x="664" y="38" width="150" height="46" rx="8"></rect>
+          <text class="label" x="739" y="67">PaymentService</text>
+          <rect class="participant db" x="874" y="38" width="150" height="46" rx="8"></rect>
+          <text class="label" x="949" y="67">Database</text>
+
+          <line class="lifeline" x1="109" y1="84" x2="620" y2="620"></line>
+          <line class="lifeline" x1="319" y1="84" x2="319" y2="620"></line>
+          <line class="lifeline" x1="529" y1="84" x2="529" y2="620"></line>
+          <line class="lifeline" x1="739" y1="84" x2="739" y2="620"></line>
+          <line class="lifeline" x1="949" y1="84" x2="949" y2="620"></line>
+
+          <rect class="activation" x="312" y="126" width="14" height="402"></rect>
+          <rect class="activation" x="522" y="270" width="14" height="198"></rect>
+          <rect class="activation" x="732" y="312" width="14" height="126"></rect>
+          <rect class="activation" x="942" y="348" width="14" height="68"></rect>
+
+          <line class="message" style="marker-end:url(#arrow3)" x1="109" y1="132" x2="312" y2="132"></line>
+          <text class="msg-label" x="132" y="124">1. Mở trang thanh toán</text>
+
+          <line class="message" style="marker-end:url(#arrow3)" x1="319" y1="176" x2="522" y2="176"></line>
+          <text class="msg-label" x="342" y="168">2. GET /api/orders</text>
+
+          <line class="return" style="marker-end:url(#arrow-muted3)" x1="522" y1="220" x2="326" y2="220"></line>
+          <text class="msg-label" x="350" y="212">3. Trả order chờ thanh toán</text>
+
+          <line class="message" style="marker-end:url(#arrow3)" x1="109" y1="270" x2="312" y2="270"></line>
+          <text class="msg-label" x="132" y="262">4. Chọn order, kiểm tra hóa đơn</text>
+
+          <line class="message" style="marker-end:url(#arrow3)" x1="109" y1="312" x2="312" y2="312"></line>
+          <text class="msg-label" x="132" y="304">5. Chọn phương thức thanh toán</text>
+
+          <line class="message" style="marker-end:url(#arrow3)" x1="109" y1="354" x2="312" y2="354"></line>
+          <text class="msg-label" x="132" y="346">6. Xác nhận thanh toán</text>
+
+          <line class="message" style="marker-end:url(#arrow3)" x1="319" y1="392" x2="522" y2="392"></line>
+          <text class="msg-label" x="342" y="384">7. POST /api/payments</text>
+
+          <line class="message" style="marker-end:url(#arrow3)" x1="529" y1="430" x2="732" y2="430"></line>
+          <text class="msg-label" x="552" y="422">8. Xử lý thanh toán</text>
+
+          <line class="message" style="marker-end:url(#arrow3)" x1="739" y1="468" x2="942" y2="468"></line>
+          <text class="msg-label" x="760" y="460">9. Kiểm tra order đang mở</text>
+
+          <line class="message" style="marker-end:url(#arrow3)" x1="739" y1="506" x2="942" y2="506"></line>
+          <text class="msg-label" x="760" y="498">10. Lưu payment</text>
+
+          <line class="message" style="marker-end:url(#arrow3)" x1="739" y1="544" x2="942" y2="544"></line>
+          <text class="msg-label" x="760" y="536">11. Cập nhật order PAID, bàn EMPTY</text>
+
+          <line class="return" style="marker-end:url(#arrow-muted3)" x1="732" y1="582" x2="536" y2="582"></line>
+          <text class="msg-label" x="558" y="574">12. Trả kết quả thanh toán</text>
+
+          <line class="return" style="marker-end:url(#arrow-muted3)" x1="522" y1="620" x2="326" y2="620"></line>
+          <text class="msg-label" x="350" y="612">13. Cập nhật giao diện, xóa order khỏi danh sách chờ</text>
+        </svg>
+      </div>
+    </main>
+  </body>
+</html>

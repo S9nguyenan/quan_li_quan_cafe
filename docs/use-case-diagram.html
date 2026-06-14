@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Use Case Diagram - Quản lý quán cafe</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f6f8fb;
+        color: #0f172a;
+        font-family: Arial, sans-serif;
+      }
+
+      main {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 28px 20px 48px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 30px;
+      }
+
+      p {
+        margin: 8px 0 22px;
+        color: #475569;
+        line-height: 1.55;
+      }
+
+      .diagram-wrap {
+        overflow-x: auto;
+        border: 1px solid #dbe4ee;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 16px;
+      }
+
+      svg {
+        display: block;
+        min-width: 1160px;
+      }
+
+      .system-boundary {
+        fill: #f8fafc;
+        stroke: #94a3b8;
+        stroke-width: 2;
+        rx: 10;
+      }
+
+      .actor-line,
+      .relation {
+        fill: none;
+        stroke: #334155;
+        stroke-width: 2;
+      }
+
+      .include {
+        fill: none;
+        stroke: #64748b;
+        stroke-width: 1.8;
+        stroke-dasharray: 8 6;
+        marker-end: url(#arrow);
+      }
+
+      .use-case {
+        fill: #ecfdf5;
+        stroke: #0f766e;
+        stroke-width: 2;
+      }
+
+      .use-case.secondary {
+        fill: #eff6ff;
+        stroke: #2563eb;
+      }
+
+      .use-case.warning {
+        fill: #fffbeb;
+        stroke: #d97706;
+      }
+
+      .label {
+        fill: #0f172a;
+        font-size: 15px;
+        font-weight: 700;
+        text-anchor: middle;
+      }
+
+      .small-label {
+        fill: #475569;
+        font-size: 13px;
+        font-weight: 700;
+        text-anchor: middle;
+      }
+
+      .actor-label {
+        fill: #0f172a;
+        font-size: 16px;
+        font-weight: 800;
+        text-anchor: middle;
+      }
+
+      .system-title {
+        fill: #0f172a;
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .legend {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .legend-item {
+        border: 1px solid #dbe4ee;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 12px;
+        color: #475569;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .legend-item strong {
+        color: #0f172a;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Biểu đồ Use Case - Website quản lý quán cafe</h1>
+      <p>
+        Biểu đồ mô tả các tác nhân chính và các chức năng nghiệp vụ hiện có trong hệ thống.
+      </p>
+
+      <div class="diagram-wrap">
+        <svg width="1180" height="900" viewBox="0 0 1180 900" role="img" aria-label="Use Case Diagram">
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#64748b"></path>
+            </marker>
+          </defs>
+
+          <rect class="system-boundary" x="220" y="42" width="760" height="800"></rect>
+          <text class="system-title" x="244" y="76">Hệ thống quản lý quán cafe</text>
+
+          <!-- Admin actor -->
+          <circle cx="95" cy="170" r="24" fill="#ffffff" stroke="#334155" stroke-width="2"></circle>
+          <line class="actor-line" x1="95" y1="194" x2="95" y2="260"></line>
+          <line class="actor-line" x1="42" y1="220" x2="148" y2="220"></line>
+          <line class="actor-line" x1="95" y1="260" x2="48" y2="326"></line>
+          <line class="actor-line" x1="95" y1="260" x2="142" y2="326"></line>
+          <text class="actor-label" x="95" y="358">Admin</text>
+
+          <!-- Staff actor -->
+          <circle cx="1085" cy="260" r="24" fill="#ffffff" stroke="#334155" stroke-width="2"></circle>
+          <line class="actor-line" x1="1085" y1="284" x2="1085" y2="350"></line>
+          <line class="actor-line" x1="1032" y1="310" x2="1138" y2="310"></line>
+          <line class="actor-line" x1="1085" y1="350" x2="1038" y2="416"></line>
+          <line class="actor-line" x1="1085" y1="350" x2="1132" y2="416"></line>
+          <text class="actor-label" x="1085" y="448">Nhân viên</text>
+
+          <!-- Shared use cases -->
+          <ellipse class="use-case secondary" cx="600" cy="130" rx="120" ry="38"></ellipse>
+          <text class="label" x="600" y="126">Đăng nhập</text>
+          <text class="small-label" x="600" y="146">vào hệ thống</text>
+
+          <ellipse class="use-case secondary" cx="790" cy="226" rx="122" ry="40"></ellipse>
+          <text class="label" x="790" y="222">Xem trạng thái</text>
+          <text class="small-label" x="790" y="243">bàn</text>
+
+          <ellipse class="use-case secondary" cx="780" cy="340" rx="122" ry="40"></ellipse>
+          <text class="label" x="780" y="336">Tạo order</text>
+          <text class="small-label" x="780" y="357">/ gọi thêm món</text>
+
+          <ellipse class="use-case secondary" cx="775" cy="460" rx="122" ry="40"></ellipse>
+          <text class="label" x="775" y="456">Thanh toán</text>
+          <text class="small-label" x="775" y="477">hóa đơn</text>
+
+          <ellipse class="use-case warning" cx="780" cy="585" rx="128" ry="42"></ellipse>
+          <text class="label" x="780" y="580">Sửa / xóa món</text>
+          <text class="small-label" x="780" y="602">trong order</text>
+
+          <!-- Admin use cases -->
+          <ellipse class="use-case" cx="410" cy="225" rx="124" ry="40"></ellipse>
+          <text class="label" x="410" y="221">Quản lý</text>
+          <text class="small-label" x="410" y="242">nhân viên</text>
+
+          <ellipse class="use-case" cx="410" cy="338" rx="124" ry="40"></ellipse>
+          <text class="label" x="410" y="334">Quản lý</text>
+          <text class="small-label" x="410" y="355">bàn</text>
+
+          <ellipse class="use-case" cx="410" cy="452" rx="124" ry="40"></ellipse>
+          <text class="label" x="410" y="448">Quản lý</text>
+          <text class="small-label" x="410" y="469">menu / món</text>
+
+          <ellipse class="use-case" cx="410" cy="570" rx="124" ry="40"></ellipse>
+          <text class="label" x="410" y="566">Quản lý kho</text>
+          <text class="small-label" x="410" y="587">nguyên liệu</text>
+
+          <ellipse class="use-case" cx="410" cy="690" rx="124" ry="40"></ellipse>
+          <text class="label" x="410" y="686">Xem dashboard</text>
+          <text class="small-label" x="410" y="707">doanh thu</text>
+
+          <!-- Internal included use cases -->
+          <ellipse class="use-case warning" cx="600" cy="760" rx="134" ry="42"></ellipse>
+          <text class="label" x="600" y="755">Kiểm tra</text>
+          <text class="small-label" x="600" y="777">tồn kho</text>
+
+          <ellipse class="use-case warning" cx="780" cy="735" rx="134" ry="42"></ellipse>
+          <text class="label" x="780" y="730">Trừ / hoàn</text>
+          <text class="small-label" x="780" y="752">nguyên liệu</text>
+
+          <ellipse class="use-case warning" cx="600" cy="640" rx="126" ry="40"></ellipse>
+          <text class="label" x="600" y="636">Cấu hình</text>
+          <text class="small-label" x="600" y="657">công thức món</text>
+
+          <!-- Actor relations -->
+          <line class="relation" x1="148" y1="220" x2="485" y2="137"></line>
+          <line class="relation" x1="148" y1="220" x2="290" y2="225"></line>
+          <line class="relation" x1="148" y1="230" x2="290" y2="338"></line>
+          <line class="relation" x1="148" y1="246" x2="290" y2="452"></line>
+          <line class="relation" x1="148" y1="260" x2="292" y2="570"></line>
+          <line class="relation" x1="148" y1="276" x2="292" y2="690"></line>
+
+          <line class="relation" x1="1032" y1="310" x2="710" y2="140"></line>
+          <line class="relation" x1="1032" y1="302" x2="905" y2="232"></line>
+          <line class="relation" x1="1032" y1="318" x2="900" y2="340"></line>
+          <line class="relation" x1="1032" y1="340" x2="898" y2="460"></line>
+          <line class="relation" x1="1032" y1="372" x2="900" y2="585"></line>
+
+          <!-- Include relations -->
+          <path class="include" d="M505 452 C545 490, 575 555, 596 600"></path>
+          <text class="small-label" x="560" y="514">&lt;&lt;include&gt;&gt;</text>
+
+          <path class="include" d="M765 380 C720 500, 655 658, 616 720"></path>
+          <text class="small-label" x="682" y="548">&lt;&lt;include&gt;&gt;</text>
+
+          <path class="include" d="M812 380 C812 500, 800 620, 786 694"></path>
+          <text class="small-label" x="846" y="548">&lt;&lt;include&gt;&gt;</text>
+
+          <path class="include" d="M780 628 C780 655, 780 675, 780 693"></path>
+          <text class="small-label" x="858" y="666">&lt;&lt;include&gt;&gt;</text>
+        </svg>
+      </div>
+
+      <section class="legend">
+        <div class="legend-item"><strong>Admin:</strong> quản lý dữ liệu hệ thống, nhân viên, bàn, món, kho và dashboard.</div>
+        <div class="legend-item"><strong>Nhân viên:</strong> xem bàn, tạo order, gọi thêm món, sửa order và thanh toán.</div>
+        <div class="legend-item"><strong>Use case màu vàng:</strong> nghiệp vụ nội bộ được hệ thống xử lý khi thao tác order/kho.</div>
+      </section>
+    </main>
+  </body>
+</html>
